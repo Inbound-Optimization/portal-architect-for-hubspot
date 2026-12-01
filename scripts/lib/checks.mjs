@@ -524,6 +524,67 @@ export const CHECKS = {
     return sampleResult(gate, bad.length, contacts.length, 'Contacts whose name is all capitals or all lowercase', bad.map((c) => `contact ${c.id}`), t);
   },
 
+  // Forms and email
+  E1(s) {
+    const d = s.emailDomain;
+    if (!d) return unavailable(s, 'email domain');
+    const policy = d.dmarcPolicy ? ` with policy p=${d.dmarcPolicy}` : '';
+    return d.dmarc
+      ? { status: 'pass', affected: 0, checked: 1, detail: `${d.domain} has a DMARC record${policy}.`, examples: [] }
+      : { status: 'fail', affected: 1, checked: 1, detail: `No DMARC record at _dmarc.${d.domain}.`, examples: [d.domain] };
+  },
+
+  E2(s) {
+    const d = s.emailDomain;
+    if (!d) return unavailable(s, 'email domain');
+    return d.spf
+      ? { status: 'pass', affected: 0, checked: 1, detail: `${d.domain} has an SPF record.`, examples: [] }
+      : { status: 'fail', affected: 1, checked: 1, detail: `No SPF record on ${d.domain}.`, examples: [d.domain] };
+  },
+
+  E3(s) {
+    const d = s.emailDomain;
+    if (!d) return unavailable(s, 'email domain');
+    if (d.dkim === null || d.dkim === undefined) return { status: 'unchecked', detail: 'The portal ID was not available, so the DKIM records could not be looked up.' };
+    return d.dkim
+      ? { status: 'pass', affected: 0, checked: 1, detail: `HubSpot DKIM records found on ${d.domain}.`, examples: [] }
+      : { status: 'fail', affected: 1, checked: 1, detail: `No HubSpot DKIM records found on ${d.domain}. If email is sent from a different domain, confirm in HubSpot under Settings, Domains & URLs, Email sending domains.`, examples: [d.domain] };
+  },
+
+  E4(s) {
+    if (!s.forms) return unavailable(s, 'forms');
+    const live = s.forms.filter((f) => !f.archived);
+    if (live.length === 0) return { status: 'na', detail: 'No live forms.' };
+    if (live.every((f) => f.recaptchaEnabled === undefined)) return { status: 'unchecked', detail: 'The API did not return CAPTCHA settings for forms.' };
+    const bad = live.filter((f) => f.recaptchaEnabled !== true && !f.hasHoneypot);
+    return countResult(bad.length, live.length, `Live forms with no CAPTCHA and no honeypot field: ${bad.length} of ${live.length}. HubSpot's built-in honeypot setting is not visible through the API; confirm it in the form editor`, bad.map((f) => f.name));
+  },
+
+  E5(s) {
+    if (!s.forms) return unavailable(s, 'forms');
+    const live = s.forms.filter((f) => !f.archived);
+    if (live.length === 0) return { status: 'na', detail: 'No live forms.' };
+    if (live.every((f) => f.consentType === undefined)) return { status: 'unchecked', detail: 'The API did not return consent settings for forms.' };
+    const bad = live.filter((f) => String(f.consentType ?? '').toLowerCase() === 'none');
+    return countResult(bad.length, live.length, `Live forms with no consent or privacy notice: ${bad.length} of ${live.length}`, bad.map((f) => f.name));
+  },
+
+  E6(s) {
+    const t = s.tracking;
+    if (!t) return unavailable(s, 'website');
+    if (t.found) return { status: 'pass', affected: 0, checked: 1, detail: `HubSpot tracking code found on ${t.url}.`, examples: [] };
+    if (t.tagManager) return { status: 'unchecked', detail: `The tracking code is not in the page source of ${t.url}, but a tag manager is. Confirm in HubSpot under Settings, Tracking & Analytics that the code is firing.` };
+    return { status: 'fail', affected: 1, checked: 1, detail: `No HubSpot tracking code found on ${t.url}.`, examples: [t.url] };
+  },
+
+  E7(s) {
+    if (!s.forms) return unavailable(s, 'forms');
+    const live = s.forms.filter((f) => !f.archived);
+    if (live.length === 0) return { status: 'na', detail: 'No live forms.' };
+    const bad = live.filter((f) => vagueName(f.name) || /^(new )?form( #?\d+)?$/i.test(String(f.name).trim()));
+    return countResult(bad.length, live.length, `Form names that do not say what the form is for: ${bad.length}`, bad.map((f) => f.name));
+  },
+
   // Users and access
   U1(s, t) {
     if (!s.users) return unavailable(s, 'users');
@@ -618,6 +679,13 @@ export const FIXES = {
   Q4: ['Add domains to companies so contacts associate automatically and duplicates can be caught.', 'Half day'],
   Q5: ['Turn on automatic company association, then associate the existing contacts.', 'Quick'],
   Q6: ['Clean name formatting with a workflow or a one-time import.', 'Quick'],
+  E1: ['Add a DMARC record at _dmarc.yourdomain with your domain host. Start with p=none to monitor, then tighten once reports look clean.', 'Quick'],
+  E2: ['Add an SPF record with your domain host, listing every service that sends email for the domain.', 'Quick'],
+  E3: ['In HubSpot, go to Settings, Domains & URLs, Email sending domains, connect the domain, and add the DNS records HubSpot gives you.', 'Quick'],
+  E4: ['Turn on CAPTCHA in each live form\'s options, or use HubSpot\'s honeypot setting.', 'Quick'],
+  E5: ['Add a consent or privacy notice to forms that collect contact details, matching the privacy rules that apply to your contacts.', 'Half day'],
+  E6: ['Add the HubSpot tracking code to every page of the website, or confirm your tag manager loads it.', 'Quick'],
+  E7: ['Rename forms as "Team | Form | Purpose | Version" (references/naming.md).', 'Quick'],
   U1: ['Reduce super admins to the named people who need it and give others a permission set.', 'Quick'],
   U2: ['Reassign records owned by deactivated users to active owners.', 'Quick'],
   U3: ['Put every user on a team so team routing and reports include them.', 'Quick'],

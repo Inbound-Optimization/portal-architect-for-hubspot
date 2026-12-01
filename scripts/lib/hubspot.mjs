@@ -6,6 +6,8 @@
 // - The token is held in memory for this run only and never written anywhere.
 // - Error messages never include the token.
 
+import { pickDomain, cleanDomain, checkEmailDomain, checkTracking } from './web.mjs';
+
 const BASE = 'https://api.hubapi.com';
 
 const READ_POSTS = [
@@ -104,7 +106,7 @@ async function section(snapshot, name, log, fn) {
   }
 }
 
-export async function collectSnapshot(client, { sampleSize = 1000, log = () => {}, now = Date.now() } = {}) {
+export async function collectSnapshot(client, { sampleSize = 1000, log = () => {}, now = Date.now(), domain = null, web = {} } = {}) {
   const snapshot = {
     meta: { source: 'live', collectedAt: new Date(now).toISOString(), sampleSize },
     now: new Date(now).toISOString(),
@@ -236,6 +238,52 @@ export async function collectSnapshot(client, { sampleSize = 1000, log = () => {
     // Keep ids and settings only. No names or emails are kept.
     snapshot.users = users.map((u) => ({ id: String(u.id), superAdmin: u.superAdmin === true, primaryTeamId: u.primaryTeamId ?? null }));
   });
+
+  // Active owners are read only to find the company email domain. Emails are not kept.
+  let ownerDomain = null;
+  await section(snapshot, 'owner domains', log, async () => {
+    const emails = [];
+    let after;
+    for (let page = 0; page < 20; page++) {
+      const res = await client.get(`/crm/v3/owners?limit=100${after ? `&after=${encodeURIComponent(after)}` : ''}`);
+      emails.push(...(res.results ?? []).map((o) => o.email));
+      after = res.paging?.next?.after;
+      if (!after) break;
+    }
+    ownerDomain = pickDomain(emails);
+  });
+
+  await section(snapshot, 'forms', log, async () => {
+    const forms = [];
+    let after;
+    for (let page = 0; page < 10; page++) {
+      const res = await client.get(`/marketing/v3/forms?limit=100${after ? `&after=${encodeURIComponent(after)}` : ''}`);
+      forms.push(...(res.results ?? []));
+      after = res.paging?.next?.after;
+      if (!after) break;
+    }
+    snapshot.forms = forms.map((f) => ({
+      id: String(f.id),
+      name: f.name,
+      archived: f.archived === true,
+      recaptchaEnabled: f.configuration?.recaptchaEnabled,
+      consentType: f.legalConsentOptions?.type,
+      hasHoneypot: (f.fieldGroups ?? []).some((g) => (g.fields ?? []).some((x) => x.hidden && /honeypot|hp_|trap/i.test(`${x.name} ${x.label ?? ''}`))),
+    }));
+  });
+
+  const sendingDomain = domain ? cleanDomain(domain) : ownerDomain;
+  if (sendingDomain) {
+    await section(snapshot, 'email domain', log, async () => {
+      snapshot.emailDomain = { ...(await checkEmailDomain(sendingDomain, snapshot.meta.portalId, web)), source: domain ? 'set by you' : 'most common user email domain' };
+    });
+    await section(snapshot, 'website', log, async () => {
+      snapshot.tracking = await checkTracking(sendingDomain, snapshot.meta.portalId, web);
+    });
+  } else {
+    snapshot.unavailable['email domain'] = 'No company email domain found among the portal users. Run again with --domain yourcompany.com.';
+    snapshot.unavailable.website = snapshot.unavailable['email domain'];
+  }
 
   await section(snapshot, 'owners', log, async () => {
     const archived = [];

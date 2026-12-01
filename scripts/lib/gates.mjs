@@ -15,6 +15,7 @@ const AREA_KEYS = {
   'Segments and filters': 'segments',
   'Workflows': 'workflows',
   'Data quality': 'data',
+  'Forms and email': 'email',
   'Reports and dashboards': 'reports',
   'Users and access': 'users',
   'Imports and migrations': 'imports',

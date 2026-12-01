@@ -5,10 +5,11 @@ import { CHECKS, FIXES, DEFAULT_THRESHOLDS } from './checks.mjs';
 export const AREAS = [
   { key: 'properties', label: 'Properties', weight: 15 },
   { key: 'lifecycle', label: 'Lifecycle', weight: 15 },
-  { key: 'deals', label: 'Deals and pipelines', weight: 20 },
+  { key: 'deals', label: 'Deals and pipelines', weight: 15 },
   { key: 'segments', label: 'Segments and filters', weight: 10 },
-  { key: 'workflows', label: 'Workflows', weight: 15 },
+  { key: 'workflows', label: 'Workflows', weight: 10 },
   { key: 'data', label: 'Data quality', weight: 15 },
+  { key: 'email', label: 'Forms and email', weight: 10 },
   { key: 'reports', label: 'Reports and dashboards', weight: 5 },
   { key: 'users', label: 'Users and access', weight: 5 },
 ];
