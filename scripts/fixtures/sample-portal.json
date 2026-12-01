@@ -1,0 +1,137 @@
+{
+  "_about": "A fake portal for tests and demos. Every name, email and domain is made up (.example domains are reserved for examples). Problems are planted on purpose so each check has something to find.",
+  "meta": { "source": "fixture", "portalId": "0000000", "sampleSize": 1000 },
+  "now": "2026-12-01T00:00:00.000Z",
+  "config": { "thresholds": { "floorSampleMinRecords": 1 } },
+  "properties": {
+    "contacts": [
+      { "name": "email", "label": "Email", "type": "string", "fieldType": "text", "hubspotDefined": true, "groupName": "contactinformation" },
+      { "name": "firstname", "label": "First name", "type": "string", "fieldType": "text", "hubspotDefined": true, "groupName": "contactinformation" },
+      { "name": "lastname", "label": "Last name", "type": "string", "fieldType": "text", "hubspotDefined": true, "groupName": "contactinformation" },
+      { "name": "lifecyclestage", "label": "Lifecycle stage", "type": "enumeration", "fieldType": "radio", "hubspotDefined": true, "groupName": "contactinformation",
+        "options": [ { "label": "Lead", "value": "lead" }, { "label": "Marketing qualified lead", "value": "marketingqualifiedlead" }, { "label": "Sales qualified lead", "value": "salesqualifiedlead" }, { "label": "Opportunity", "value": "opportunity" }, { "label": "Customer", "value": "customer" } ] },
+      { "name": "hubspot_owner_id", "label": "Contact owner", "type": "enumeration", "fieldType": "select", "hubspotDefined": true, "groupName": "contactinformation" },
+      { "name": "territory", "label": "Territory", "type": "enumeration", "fieldType": "select", "hubspotDefined": false, "groupName": "routing",
+        "description": "Sales territory. Set by workflow from state. Drives lead routing.", "createdAt": "2025-01-10T00:00:00.000Z",
+        "options": [ { "label": "West", "value": "west" }, { "label": "East", "value": "east" } ] },
+      { "name": "territory_2", "label": "Territory 2", "type": "enumeration", "fieldType": "select", "hubspotDefined": false, "groupName": "routing",
+        "description": "", "createdAt": "2025-02-01T00:00:00.000Z",
+        "options": [ { "label": "West", "value": "west" }, { "label": "East", "value": "east" } ] },
+      { "name": "RenewalDate", "label": "Renewal Date", "type": "string", "fieldType": "text", "hubspotDefined": false, "groupName": "contactinformation",
+        "description": "When the contract renews.", "createdAt": "2025-03-01T00:00:00.000Z" },
+      { "name": "lead_source_detail", "label": "Lead source detail", "type": "enumeration", "fieldType": "select", "hubspotDefined": false, "groupName": "marketing",
+        "description": "Where the lead first heard of us. Set by form.", "createdAt": "2025-01-10T00:00:00.000Z",
+        "options": [ { "label": "Webinar", "value": "webinar" }, { "label": "Referral", "value": "referral" }, { "label": "Other", "value": "other" } ] },
+      { "name": "interest_area", "label": "Interest area", "type": "enumeration", "fieldType": "checkbox", "hubspotDefined": false, "groupName": "marketing",
+        "description": "Topics the contact asked about. Set by form.", "createdAt": "2025-01-10T00:00:00.000Z",
+        "options": [
+          { "label": "Topic 1", "value": "Topic 1" }, { "label": "Topic 2", "value": "Topic 2" }, { "label": "Topic 3", "value": "Topic 3" }, { "label": "Topic 4", "value": "Topic 4" },
+          { "label": "Topic 5", "value": "Topic 5" }, { "label": "Topic 6", "value": "Topic 6" }, { "label": "Topic 7", "value": "Topic 7" }, { "label": "Topic 8", "value": "Topic 8" },
+          { "label": "Topic 9", "value": "Topic 9" }, { "label": "Topic 10", "value": "Topic 10" }, { "label": "Topic 11", "value": "Topic 11" }, { "label": "Topic 12", "value": "Topic 12" },
+          { "label": "Topic 13", "value": "Topic 13" }, { "label": "Topic 14", "value": "Topic 14" }, { "label": "Topic 15", "value": "Topic 15" }, { "label": "Topic 16", "value": "Topic 16" },
+          { "label": "Topic 17", "value": "Topic 17" }, { "label": "Topic 18", "value": "Topic 18" }, { "label": "Topic 19", "value": "Topic 19" }, { "label": "Topic 20", "value": "Topic 20" },
+          { "label": "Topic 21", "value": "Topic 21" }, { "label": "Topic 22", "value": "Topic 22" }, { "label": "Topic 23", "value": "Topic 23" }, { "label": "Topic 24", "value": "Topic 24" },
+          { "label": "Topic 25", "value": "Topic 25" }, { "label": "Topic 26", "value": "Topic 26" }, { "label": "Topic 27", "value": "Topic 27" }, { "label": "Topic 28", "value": "Topic 28" },
+          { "label": "Topic 29", "value": "Topic 29" }, { "label": "Topic 30", "value": "Topic 30" }, { "label": "Topic 31", "value": "Topic 31" }, { "label": "Topic 32", "value": "Topic 32" }
+        ] }
+    ],
+    "companies": [
+      { "name": "domain", "label": "Company domain name", "type": "string", "fieldType": "text", "hubspotDefined": true, "groupName": "companyinformation" },
+      { "name": "lifecyclestage", "label": "Lifecycle stage", "type": "enumeration", "fieldType": "radio", "hubspotDefined": true, "groupName": "companyinformation" },
+      { "name": "account_type", "label": "Account type", "type": "enumeration", "fieldType": "select", "hubspotDefined": false, "groupName": "account_details",
+        "description": "What kind of relationship this is. Set by sales. Used for segments and routing.", "createdAt": "2025-01-10T00:00:00.000Z",
+        "options": [ { "label": "Client", "value": "client" }, { "label": "Prospect", "value": "prospect" }, { "label": "Referral partner", "value": "referral_partner" } ] }
+    ],
+    "deals": [
+      { "name": "amount", "label": "Amount", "type": "number", "fieldType": "number", "hubspotDefined": true, "groupName": "dealinformation" },
+      { "name": "closedate", "label": "Close date", "type": "datetime", "fieldType": "date", "hubspotDefined": true, "groupName": "dealinformation" },
+      { "name": "dealstage", "label": "Deal stage", "type": "enumeration", "fieldType": "radio", "hubspotDefined": true, "groupName": "dealinformation" },
+      { "name": "closed_lost_reason", "label": "Closed lost reason", "type": "enumeration", "fieldType": "select", "hubspotDefined": false, "groupName": "deal_outcome",
+        "description": "Why the deal was lost. Required on closed lost. Used in the loss report.", "createdAt": "2025-01-10T00:00:00.000Z",
+        "options": [ { "label": "Price", "value": "price" }, { "label": "Timing", "value": "timing" }, { "label": "Chose competitor", "value": "chose_competitor" } ] }
+    ]
+  },
+  "dealPipelines": [
+    { "id": "default", "label": "New business", "stages": [
+      { "id": "discovery", "label": "Discovery held", "displayOrder": 0, "metadata": { "isClosed": "false", "probability": "0.1" } },
+      { "id": "proposal", "label": "Proposal reviewed", "displayOrder": 1, "metadata": { "isClosed": "false", "probability": "0.4" } },
+      { "id": "negotiation", "label": "Verbal yes", "displayOrder": 2, "metadata": { "isClosed": "false", "probability": "0.3" } },
+      { "id": "closedwon", "label": "Closed won", "displayOrder": 3, "metadata": { "isClosed": "true", "probability": "1.0" } },
+      { "id": "closedlost", "label": "Closed lost", "displayOrder": 4, "metadata": { "isClosed": "true", "probability": "0.0" } }
+    ] },
+    { "id": "renewals", "label": "Renewals", "stages": [
+      { "id": "r1", "label": "Step 1", "displayOrder": 0, "metadata": { "isClosed": "false", "probability": "0.1" } },
+      { "id": "r2", "label": "Step 2", "displayOrder": 1, "metadata": { "isClosed": "false", "probability": "0.2" } },
+      { "id": "r3", "label": "Step 3", "displayOrder": 2, "metadata": { "isClosed": "false", "probability": "0.3" } },
+      { "id": "r4", "label": "Step 4", "displayOrder": 3, "metadata": { "isClosed": "false", "probability": "0.4" } },
+      { "id": "r5", "label": "Step 5", "displayOrder": 4, "metadata": { "isClosed": "false", "probability": "0.5" } },
+      { "id": "r6", "label": "Step 6", "displayOrder": 5, "metadata": { "isClosed": "false", "probability": "0.6" } },
+      { "id": "r7", "label": "Step 7", "displayOrder": 6, "metadata": { "isClosed": "false", "probability": "0.7" } },
+      { "id": "r8", "label": "Step 8", "displayOrder": 7, "metadata": { "isClosed": "false", "probability": "0.8" } },
+      { "id": "r9", "label": "Step 9", "displayOrder": 8, "metadata": { "isClosed": "false", "probability": "0.9" } },
+      { "id": "rwon", "label": "Renewed", "displayOrder": 9, "metadata": { "isClosed": "true", "probability": "1.0" } }
+    ] }
+  ],
+  "pipelineRecentDealCounts": { "default": 4, "renewals": 0 },
+  "lists": [
+    { "listId": "101", "name": "Customers | Contacts who bought", "processingType": "DYNAMIC", "objectTypeId": "0-1", "size": 12,
+      "filterBranch": { "filterBranchType": "OR", "filters": [], "filterBranches": [
+        { "filterBranchType": "AND", "filterBranches": [], "filters": [
+          { "filterType": "PROPERTY", "property": "lifecyclestage", "operation": { "operationType": "MULTISTRING", "operator": "IS_EQUAL_TO", "values": ["customer"] } }
+        ] } ] } },
+    { "listId": "102", "name": "Copy of list", "processingType": "DYNAMIC", "objectTypeId": "0-1", "size": 0,
+      "filterBranch": { "filterBranchType": "OR", "filters": [], "filterBranches": [
+        { "filterBranchType": "AND", "filterBranches": [], "filters": [
+          { "filterType": "PROPERTY", "property": "old_campaign_code", "operation": { "operationType": "ALL_PROPERTY", "operator": "IS_KNOWN" } }
+        ] } ] } },
+    { "listId": "103", "name": "Referral partners | Companies we get referrals from", "processingType": "DYNAMIC", "objectTypeId": "0-2", "size": 4,
+      "filterBranch": { "filterBranchType": "OR", "filters": [], "filterBranches": [
+        { "filterBranchType": "AND", "filterBranches": [], "filters": [
+          { "filterType": "PROPERTY", "property": "account_type", "operation": { "operationType": "ENUMERATION", "operator": "IS_ANY_OF", "values": ["referral_partner"] } }
+        ] } ] } }
+  ],
+  "workflows": [
+    { "id": "1", "name": "Contact | Route by territory | Lifecycle becomes MQL", "isEnabled": true, "description": "Routes new MQLs to the territory owner. Fallback owner gets the rest.", "shouldReEnroll": false, "updatedAt": "2026-11-01T00:00:00.000Z" },
+    { "id": "2", "name": "Copy of Workflow 12", "isEnabled": true, "description": "", "shouldReEnroll": true, "updatedAt": "2026-10-01T00:00:00.000Z" },
+    { "id": "3", "name": "Deal | Old nurture | Deal created", "isEnabled": false, "description": "Old nurture, replaced in 2025.", "shouldReEnroll": false, "updatedAt": "2025-06-01T00:00:00.000Z" }
+  ],
+  "users": [
+    { "id": "u1", "superAdmin": true, "primaryTeamId": "t1" },
+    { "id": "u2", "superAdmin": true, "primaryTeamId": "t1" },
+    { "id": "u3", "superAdmin": true, "primaryTeamId": "t2" },
+    { "id": "u4", "superAdmin": true, "primaryTeamId": "t2" },
+    { "id": "u5", "superAdmin": false, "primaryTeamId": null }
+  ],
+  "owners": { "archived": [ { "id": "900" } ] },
+  "samples": {
+    "contacts": [
+      { "id": "c1", "companyIds": ["co1"], "properties": { "email": "pat@acme.example", "firstname": "Pat", "lastname": "Rivera", "lifecyclestage": "customer", "hubspot_owner_id": "100", "createdate": "2025-02-01T00:00:00.000Z", "notes_last_updated": "2026-11-15T00:00:00.000Z", "territory": "west", "lead_source_detail": "other" } },
+      { "id": "c2", "companyIds": [], "properties": { "email": "sam@acme.example", "firstname": "SAM", "lastname": "LEE", "lifecyclestage": "lead", "hubspot_owner_id": "100", "createdate": "2025-01-05T00:00:00.000Z", "lead_source_detail": "other" } },
+      { "id": "c3", "companyIds": ["co4"], "properties": { "email": "jo@beta.example", "firstname": "Jo", "lastname": "Park", "lifecyclestage": "salesqualifiedlead", "createdate": "2026-11-01T00:00:00.000Z", "notes_last_updated": "2026-11-20T00:00:00.000Z", "lead_source_detail": "other" } },
+      { "id": "c4", "companyIds": ["co4"], "properties": { "email": "max@beta.example", "firstname": "Max", "lastname": "Cole", "lifecyclestage": "opportunity", "hubspot_owner_id": "900", "createdate": "2026-09-01T00:00:00.000Z", "notes_last_updated": "2026-11-25T00:00:00.000Z", "lead_source_detail": "other" } },
+      { "id": "c5", "companyIds": ["co1"], "properties": { "email": "pat@acme.example", "firstname": "Pat", "lastname": "Rivera", "lifecyclestage": "customer", "hubspot_owner_id": "100", "createdate": "2026-03-01T00:00:00.000Z", "lead_source_detail": "other" } },
+      { "id": "c6", "companyIds": [], "properties": { "email": "fixture-contact-0000@gmail.com", "firstname": "Ana", "lastname": "Diaz", "lifecyclestage": "marketingqualifiedlead", "hubspot_owner_id": "100", "createdate": "2026-11-10T00:00:00.000Z", "notes_last_updated": "2026-11-28T00:00:00.000Z", "lead_source_detail": "webinar" } },
+      { "id": "c7", "companyIds": [], "properties": { "email": "kim@gamma.example", "firstname": "Kim", "lastname": "Ng", "createdate": "2026-10-10T00:00:00.000Z" } },
+      { "id": "c8", "companyIds": [], "properties": { "email": "lou@delta.example", "firstname": "Lou", "lastname": "Fox", "createdate": "2026-10-11T00:00:00.000Z" } }
+    ],
+    "companies": [
+      { "id": "co1", "dealIds": ["d1"], "properties": { "name": "Acme Example Co", "domain": "acme.example", "lifecyclestage": "customer", "account_type": "client" } },
+      { "id": "co2", "dealIds": [], "properties": { "name": "Acme Example Co (2)", "domain": "www.acme.example", "lifecyclestage": "customer" } },
+      { "id": "co3", "dealIds": [], "properties": { "name": "No Domain Ltd", "domain": "", "lifecyclestage": "lead" } },
+      { "id": "co4", "dealIds": ["d2", "d3"], "properties": { "name": "Beta Example Inc", "domain": "beta.example", "lifecyclestage": "opportunity", "account_type": "prospect" } }
+    ],
+    "deals": [
+      { "id": "d1", "properties": { "amount": "5000", "closedate": "2026-10-01T00:00:00.000Z", "dealstage": "closedwon", "pipeline": "default", "hubspot_owner_id": "100", "createdate": "2026-08-01T00:00:00.000Z", "hs_is_closed_won": "true" } },
+      { "id": "d2", "properties": { "amount": "", "closedate": "2026-06-01T00:00:00.000Z", "dealstage": "proposal", "pipeline": "default", "hubspot_owner_id": "100", "createdate": "2026-04-01T00:00:00.000Z", "notes_last_updated": "2026-06-01T00:00:00.000Z", "hs_is_closed_won": "false" } },
+      { "id": "d3", "properties": { "amount": "1000", "closedate": "2027-01-15T00:00:00.000Z", "dealstage": "discovery", "pipeline": "default", "hubspot_owner_id": "900", "createdate": "2026-11-01T00:00:00.000Z", "notes_last_updated": "2026-11-20T00:00:00.000Z", "hs_is_closed_won": "false" } },
+      { "id": "d4", "properties": { "amount": "2000", "closedate": "2026-09-01T00:00:00.000Z", "dealstage": "closedlost", "pipeline": "default", "hubspot_owner_id": "100", "createdate": "2026-07-01T00:00:00.000Z", "hs_is_closed_won": "false", "closed_lost_reason": "price" } }
+    ]
+  },
+  "dealsById": {
+    "d1": { "hs_is_closed_won": "true" },
+    "d2": { "hs_is_closed_won": "false" },
+    "d3": { "hs_is_closed_won": "false" },
+    "d4": { "hs_is_closed_won": "false" }
+  },
+  "unavailable": {}
+}
