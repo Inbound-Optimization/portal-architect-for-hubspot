@@ -1,5 +1,7 @@
 # Portal Architect for HubSpot
 
+![Portal Architect for HubSpot: 62 rules, 8 industry blueprints, 8 build patterns and a graded audit report](assets/social-preview.png)
+
 A free Claude skill that designs, audits and plans migrations for HubSpot portals the way an experienced implementation consultant would.
 
 - **design**: describe your business and get a full portal build plan: lifecycle stages, properties, pipelines, segments, workflows and reports.
@@ -65,6 +67,7 @@ Everything runs on your own computer. The key is used for that one run and never
 | `references/patterns/` | 8 reusable builds like lead routing and renewals |
 | `scripts/` | The read-only portal checker and its tests |
 | `examples/` | A sample report from a fake portal |
+| `assets/` | Images used by this page |
 
 ## Use at your own risk
 
