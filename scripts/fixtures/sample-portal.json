@@ -103,6 +103,13 @@
     { "id": "u5", "superAdmin": false, "primaryTeamId": null }
   ],
   "owners": { "archived": [ { "id": "900" } ] },
+  "forms": [
+    { "id": "f1", "name": "Marketing | Form | Demo request | v2", "archived": false, "recaptchaEnabled": true, "consentType": "implicit_consent_to_process", "hasHoneypot": false },
+    { "id": "f2", "name": "Copy of Form 3", "archived": false, "recaptchaEnabled": false, "consentType": "none", "hasHoneypot": false },
+    { "id": "f3", "name": "Old webinar form", "archived": true, "recaptchaEnabled": false, "consentType": "none", "hasHoneypot": false }
+  ],
+  "emailDomain": { "domain": "acme.example", "source": "set by you", "spf": true, "dmarc": false, "dmarcPolicy": null, "dkim": false },
+  "tracking": { "url": "https://acme.example/", "found": false, "tagManager": false },
   "samples": {
     "contacts": [
       { "id": "c1", "companyIds": ["co1"], "properties": { "email": "pat@acme.example", "firstname": "Pat", "lastname": "Rivera", "lifecyclestage": "customer", "hubspot_owner_id": "100", "createdate": "2025-02-01T00:00:00.000Z", "notes_last_updated": "2026-11-15T00:00:00.000Z", "territory": "west", "lead_source_detail": "other" } },
