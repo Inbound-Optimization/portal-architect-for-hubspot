@@ -13,6 +13,7 @@ import { CHECKS, FIXES } from './lib/checks.mjs';
 import { runAudit, scoreResults, resolveSettings } from './lib/audit.mjs';
 import { renderHtml, renderJson } from './lib/report.mjs';
 import { assertReadOnly, createClient, collectSnapshot } from './lib/hubspot.mjs';
+import { pickDomain, cleanDomain, checkEmailDomain, checkTracking } from './lib/web.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FIXTURE = join(here, 'fixtures', 'sample-portal.json');
@@ -24,13 +25,54 @@ const auditFixture = () => {
 };
 const statusOf = (audit) => Object.fromEntries(audit.results.map((r) => [r.id, r.status]));
 
-test('gates.md parses into 54 gates with the documented tiers', () => {
-  assert.equal(gates.length, 54);
+test('gates.md parses into 62 gates with the documented tiers', () => {
+  assert.equal(gates.length, 62);
   const count = (tier) => gates.filter((g) => g.tier === tier).length;
-  assert.equal(count('Floor'), 20);
-  assert.equal(count('Reflex'), 26);
-  assert.equal(count('Finish'), 8);
-  assert.equal(new Set(gates.map((g) => g.id)).size, 54, 'gate ids are unique');
+  assert.equal(count('Floor'), 22);
+  assert.equal(count('Reflex'), 31);
+  assert.equal(count('Finish'), 9);
+  assert.equal(new Set(gates.map((g) => g.id)).size, 62, 'gate ids are unique');
+  assert.equal(gates.filter((g) => g.area === 'email').length, 8);
+});
+
+test('pickDomain finds the company domain and ignores free mail', () => {
+  assert.equal(pickDomain(['a@acme.example', 'b@ACME.example', 'c@gmail.com', 'd@other.example', null]), 'acme.example');
+  assert.equal(pickDomain(['a@gmail.com', 'b@hubspot.com']), null);
+  assert.equal(cleanDomain('https://www.Acme.example/about'), 'acme.example');
+  assert.throws(() => cleanDomain('not a domain'), /not a domain/);
+});
+
+test('email domain checks read SPF, DMARC and HubSpot DKIM records', async () => {
+  const records = {
+    'acme.example': [['v=spf1 include:_spf.example ~all']],
+    '_dmarc.acme.example': [['v=DMARC1; p=quarantine; rua=mailto:x@acme.example']],
+  };
+  const resolveTxt = async (name) => {
+    if (records[name]) return records[name];
+    throw Object.assign(new Error('nope'), { code: 'ENOTFOUND' });
+  };
+  const cnames = new Set(['hs1-123._domainkey.acme.example', 'hs2-123._domainkey.acme.example']);
+  const resolveCname = async (name) => {
+    if (cnames.has(name)) return ['acme-example.hs10a.dkim.hubspotemail.net'];
+    throw Object.assign(new Error('nope'), { code: 'ENODATA' });
+  };
+  const ok = await checkEmailDomain('acme.example', '123', { resolveTxt, resolveCname });
+  assert.deepEqual(ok, { domain: 'acme.example', spf: true, dmarc: true, dmarcPolicy: 'quarantine', dkim: true });
+  const bad = await checkEmailDomain('other.example', '123', { resolveTxt, resolveCname });
+  assert.deepEqual(bad, { domain: 'other.example', spf: false, dmarc: false, dmarcPolicy: null, dkim: false });
+  const noPortal = await checkEmailDomain('acme.example', null, { resolveTxt, resolveCname });
+  assert.equal(noPortal.dkim, null);
+});
+
+test('tracking check finds this portal\'s script and notices tag managers', async () => {
+  const page = (html, status = 200) => async () => new Response(html, { status });
+  const found = await checkTracking('acme.example', '123', { fetchImpl: page('<script src="//js-na2.hs-scripts.com/123.js"></script>') });
+  assert.equal(found.found, true);
+  const other = await checkTracking('acme.example', '123', { fetchImpl: page('<script src="//js.hs-scripts.com/999.js"></script>') });
+  assert.equal(other.found, false);
+  const gtm = await checkTracking('acme.example', '123', { fetchImpl: page('<script src="https://www.googletagmanager.com/gtm.js"></script>') });
+  assert.deepEqual([gtm.found, gtm.tagManager], [false, true]);
+  await assert.rejects(() => checkTracking('acme.example', '123', { fetchImpl: page('down', 503) }), /Could not load the website/);
 });
 
 test('every Auto and Sample gate has a check and a fix, and every check has a gate', () => {
@@ -55,6 +97,7 @@ test('the fake portal produces the planted findings', () => {
     S1: 'FAIL', S2: 'FAIL', S3: 'FIX', S4: 'FIX', S5: 'ASK',
     W1: 'ASK', W2: 'ASK', W3: 'ASK', W4: 'FIX', W5: 'ASK', W6: 'FIX', W7: 'FIX', W8: 'ASK',
     Q1: 'FAIL', Q2: 'FAIL', Q3: 'FIX', Q4: 'FIX', Q5: 'FIX', Q6: 'NOTE',
+    E1: 'FAIL', E2: 'PASS', E3: 'FIX', E4: 'FIX', E5: 'FIX', E6: 'FIX', E7: 'NOTE', E8: 'ASK',
     R1: 'ASK', R2: 'ASK', R3: 'ASK',
     U1: 'FAIL', U2: 'FAIL', U3: 'FIX', U4: 'ASK',
   };

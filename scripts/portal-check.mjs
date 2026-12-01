@@ -9,6 +9,7 @@
 //   --out <folder>       where to write the report (default: reports)
 //   --sample <number>    records to sample per object (default 1000, max 10000)
 //   --config <file>      JSON with "thresholds" and "waivers" (see scripts/README.md)
+//   --domain <domain>    your email sending domain and website, if the checker guesses wrong
 //
 // The key can also come from the HUBSPOT_TOKEN environment variable. It is never saved.
 
@@ -19,6 +20,7 @@ import { loadGates } from './lib/gates.mjs';
 import { runAudit } from './lib/audit.mjs';
 import { renderHtml, renderJson } from './lib/report.mjs';
 import { createClient, collectSnapshot } from './lib/hubspot.mjs';
+import { cleanDomain } from './lib/web.mjs';
 
 function parseArgs(argv) {
   const args = { out: 'reports', sample: 1000 };
@@ -32,6 +34,7 @@ function parseArgs(argv) {
     else if (a === '--out') args.out = next();
     else if (a === '--sample') args.sample = Number(next());
     else if (a === '--config') args.config = next();
+    else if (a === '--domain') args.domain = cleanDomain(next());
     else if (a === '--help' || a === '-h') args.help = true;
     else throw new Error(`Unknown option ${a}. Run with --help to see the options.`);
   }
@@ -116,7 +119,7 @@ async function main() {
     if (!token) throw new Error('No token entered.');
     const client = createClient(token, { log: (m) => console.log(m) });
     token = null;
-    snapshot = await collectSnapshot(client, { sampleSize: args.sample, log: (m) => console.log(m) });
+    snapshot = await collectSnapshot(client, { sampleSize: args.sample, domain: args.domain, log: (m) => console.log(m) });
   }
 
   const audit = runAudit(snapshot, gates, config);
