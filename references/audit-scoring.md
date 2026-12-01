@@ -4,16 +4,17 @@ How the **audit** command and `scripts/portal-check.mjs` turn gate results into 
 
 ## 1. What gets scored
 
-Eight areas, each scored 0 to 100. Imports and migrations (gates M1 to M5) are checked during the **migrate** command, not scored in a portal audit.
+Nine areas, each scored 0 to 100. Imports and migrations (gates M1 to M5) are checked during the **migrate** command, not scored in a portal audit.
 
 | Area | Gates | Weight |
 |---|---|---|
 | Properties | P1 to P9 | 15 |
 | Lifecycle | L1 to L6 | 15 |
-| Deals and pipelines | D1 to D8 | 20 |
+| Deals and pipelines | D1 to D8 | 15 |
 | Segments and filters | S1 to S5 | 10 |
-| Workflows | W1 to W8 | 15 |
+| Workflows | W1 to W8 | 10 |
 | Data quality | Q1 to Q6 | 15 |
+| Forms and email | E1 to E8 | 10 |
 | Reports and dashboards | R1 to R3 | 5 |
 | Users and access | U1 to U4 | 5 |
 

@@ -102,6 +102,19 @@ Every gate has a tier, which says how much it matters:
 | Q5 | Reflex | Sample | Contacts are associated to a company when their email domain matches one. | Account views and company reports are incomplete. |
 | Q6 | Finish | Sample | Names are not all caps or all lowercase, and phone numbers use one format. | Personalization looks broken and calling tools fail. |
 
+### Forms and email
+
+| # | Tier | Check | Gate | Why it matters |
+|---|---|---|---|---|
+| E1 | Floor | Auto | The email sending domain has a DMARC record. | Gmail and Yahoo require DMARC from bulk senders. Without it, marketing email lands in spam or bounces. |
+| E2 | Floor | Auto | The email sending domain has an SPF record. | Receiving servers use SPF to decide whether to trust mail from the domain. |
+| E3 | Reflex | Auto | HubSpot's DKIM records are set up on the sending domain. | Without them, HubSpot signs email with a shared domain and deliverability suffers. |
+| E4 | Reflex | Auto | Every live form has CAPTCHA turned on, or a hidden honeypot field. | Bot submissions fill the CRM with junk contacts and trigger workflows. |
+| E5 | Reflex | Auto | Forms that collect contact details show a consent or privacy notice. | Privacy laws in many places require it, and it records why you may email someone. Which rules apply depends on where your contacts are. |
+| E6 | Reflex | Auto | The HubSpot tracking code is on the main website. | Without it, page views, original source and lead scoring are blank. |
+| E7 | Finish | Auto | Form names say what the form is and where it lives. | "Copy of Form 3" cannot be found or reported on. |
+| E8 | Reflex | Judged | Every form sends a notification or creates a task, so submissions reach a person. | Leads wait for days in a form nobody watches. |
+
 ### Reports and dashboards
 
 | # | Tier | Check | Gate | Why it matters |
@@ -139,10 +152,11 @@ Every gate has a tier, which says how much it matters:
 | Segments and filters | 2 | 2 | 1 | 5 |
 | Workflows | 3 | 4 | 1 | 8 |
 | Data quality | 2 | 3 | 1 | 6 |
+| Forms and email | 2 | 5 | 1 | 8 |
 | Reports | 1 | 1 | 1 | 3 |
 | Users and access | 2 | 1 | 1 | 4 |
 | Imports and migrations | 3 | 2 | 0 | 5 |
-| **Total** | **20** | **26** | **8** | **54** |
+| **Total** | **22** | **31** | **9** | **62** |
 
 ## 6. Retired numbers
 
