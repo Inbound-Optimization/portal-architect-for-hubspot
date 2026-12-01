@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HubSpot portal audit: grade F</title>
+<style>
+:root {
+  --ink: #1d232b; --muted: #5b6573; --line: #dde2e8; --paper: #ffffff; --wash: #f4f6f8;
+  --fail: #b3261e; --fix: #a15c00; --note: #3d6b8f; --ask: #5a4b8a; --pass: #2e7d4f;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--wash); line-height: 1.5; }
+main { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+h2 { font-size: 1.2rem; margin: 40px 0 12px; }
+h3 { font-size: 1rem; margin: 4px 0 6px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.summary { display: grid; grid-template-columns: minmax(0, 160px) minmax(0, 1fr); gap: 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+.grade { font-size: 4rem; font-weight: 700; line-height: 1; }
+.score { color: var(--muted); }
+.counts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 8px 0; padding: 0; list-style: none; }
+.counts b { font-size: 1.2rem; }
+table { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 0.92rem; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { background: var(--wash); height: 8px; border-radius: 4px; min-width: 80px; }
+.bar span { display: block; height: 8px; border-radius: 4px; background: var(--ink); }
+.finding { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+.finding header { display: flex; justify-content: space-between; gap: 12px; font-size: 0.85rem; color: var(--muted); }
+.finding .tag { font-weight: 600; }
+.s-FAIL { border-left-color: var(--fail); } .s-FAIL .tag { color: var(--fail); }
+.s-FIX { border-left-color: var(--fix); } .s-FIX .tag { color: var(--fix); }
+.s-NOTE { border-left-color: var(--note); } .s-NOTE .tag { color: var(--note); }
+.s-ASK { border-left-color: var(--ask); } .s-ASK .tag { color: var(--ask); }
+.detail { margin: 0 0 6px; }
+.size { display: inline-block; margin-left: 6px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; font-size: 0.8rem; color: var(--muted); }
+details summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
+details summary:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cta { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; margin-top: 40px; }
+a { color: var(--ink); }
+footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
+@media (max-width: 640px) { .summary { grid-template-columns: minmax(0, 1fr); } }
+@media print { body { background: #fff; } details { display: block; } }
+</style>
+</head>
+<body>
+<main>
+<h1>HubSpot portal audit</h1>
+<p class="sub">Portal 0000000. Run 2026-12-01. Made with Portal Architect for HubSpot.</p>
+
+<section class="summary" aria-label="Summary">
+  <div><div class="grade">F</div><div class="score">Score 32 of 100</div></div>
+  <div>
+    <ul class="counts">
+      <li><b>11</b> must fix</li><li><b>19</b> should fix</li><li><b>0</b> waived</li>
+      <li><b>4</b> polish</li><li><b>14</b> need your answer</li><li><b>1</b> passed</li>
+    </ul>
+    
+    <p><strong>Fix these first:</strong></p><ol><li>D1: Deal stage probabilities go up from stage to stage, closed won is 100 and closed lost is 0.</li><li>D2: Open deals have an amount and a close date.</li><li>L2: No contact or company is a Customer without at least one closed won deal, unless the portal does not use deals for that business.</li></ol>
+  </div>
+</section>
+
+<h2>Scores by area</h2>
+<table><thead><tr><th>Area</th><th class="num">Score</th><th class="num">Must fix</th><th class="num">Should fix</th><th></th></tr></thead><tbody><tr><td>Properties</td><td class="num">0</td><td class="num">2</td><td class="num">5</td><td><div class="bar"><span style="width:0%"></span></div></td></tr><tr><td>Lifecycle</td><td class="num">65</td><td class="num">1</td><td class="num">1</td><td><div class="bar"><span style="width:65%"></span></div></td></tr><tr><td>Deals and pipelines</td><td class="num">10</td><td class="num">2</td><td class="num">4</td><td><div class="bar"><span style="width:10%"></span></div></td></tr><tr><td>Segments and filters</td><td class="num">30</td><td class="num">2</td><td class="num">2</td><td><div class="bar"><span style="width:30%"></span></div></td></tr><tr><td>Workflows</td><td class="num">70</td><td class="num">0</td><td class="num">3</td><td><div class="bar"><span style="width:70%"></span></div></td></tr><tr><td>Data quality</td><td class="num">20</td><td class="num">2</td><td class="num">3</td><td><div class="bar"><span style="width:20%"></span></div></td></tr><tr><td>Reports and dashboards</td><td class="num">Not scored</td><td class="num">0</td><td class="num">0</td><td>Needs your answers below</td></tr><tr><td>Users and access</td><td class="num">40</td><td class="num">2</td><td class="num">1</td><td><div class="bar"><span style="width:40%"></span></div></td></tr></tbody></table>
+
+<h2>What to fix, in order (30)</h2>
+<article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">D1 · Floor</span></header>
+  <h3>Deal stage probabilities go up from stage to stage, closed won is 100 and closed lost is 0.</h3>
+  <p class="detail">Stage probability problems: 1.</p>
+  <p><strong>Why it matters:</strong> The weighted forecast is wrong.</p>
+  <p><strong>Fix:</strong> Set stage probabilities so they rise from stage to stage, with closed won at 100% and closed lost at 0%. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>New business: &quot;Verbal yes&quot; (30%) is lower than the stage before it</li></ul></details>
+</article><article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">D2 · Floor</span></header>
+  <h3>Open deals have an amount and a close date.</h3>
+  <p class="detail">Open deals missing an amount or close date: 1 of 2 sampled records (50.0%).</p>
+  <p><strong>Why it matters:</strong> Forecast and pipeline reports leave them out or show zero.</p>
+  <p><strong>Fix:</strong> Make amount and close date required at the stage where they are known, and fill in the open deals missing them. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>deal d2</li></ul></details>
+</article><article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">L2 · Floor</span></header>
+  <h3>No contact or company is a Customer without at least one closed won deal, unless the portal does not use deals for that business.</h3>
+  <p class="detail">Customer companies with no closed won deal: 1 of 2 sampled records (50.0%).</p>
+  <p><strong>Why it matters:</strong> Customer counts and revenue reports disagree.</p>
+  <p><strong>Fix:</strong> Find the customers without a closed won deal: create the missing deals, or correct the lifecycle stage under a written rule. <span class="size">Half day</span></p><details><summary>Examples (1)</summary><ul><li>company co2</li></ul></details>
+</article><article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">P1 · Floor</span></header>
+  <h3>Every custom property has a description.</h3>
+  <p class="detail">Custom properties with no description: 1 of 7.</p>
+  <p><strong>Why it matters:</strong> The next admin cannot tell what a field means or whether it is safe to change.</p>
+  <p><strong>Fix:</strong> Write a description for each property: what it means, what sets it, where it is used. <span class="size">Half day</span></p><details><summary>Examples (1)</summary><ul><li>contacts.territory_2</li></ul></details>
+</article><article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">P2 · Floor</span></header>
+  <h3>No two custom properties on the same object have labels that match after removing spaces, numbers and words like &quot;new&quot;, &quot;old&quot; or &quot;copy&quot;.</h3>
+  <p class="detail">Sets of custom properties that look like duplicates: 1.</p>
+  <p><strong>Why it matters:</strong> Duplicate fields split the data, and reports quietly count only half of it.</p>
+  <p><strong>Fix:</strong> Pick one property per fact, copy values into it, point forms, workflows and reports at it, then retire the others. <span class="size">Project</span></p><details><summary>Examples (1)</summary><ul><li>contacts.territory = contacts.territory_2</li></ul></details>
+</article><article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">S1 · Floor</span></header>
+  <h3>No filter uses &quot;is equal to&quot; on a dropdown, radio, checkbox, owner, team, lifecycle stage, lead status, pipeline, deal stage or segment membership (references/filters.md).</h3>
+  <p class="detail">Segment filters using &quot;is equal to&quot; on a dropdown-style field: 1. Saved views and reports must be checked in HubSpot.</p>
+  <p><strong>Why it matters:</strong> HubSpot rejects the filter or it silently matches nothing.</p>
+  <p><strong>Fix:</strong> Rebuild each filter with &quot;is any of&quot; or &quot;is none of&quot; (references/filters.md), then check the record count in HubSpot. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Customers | Contacts who bought: lifecyclestage uses IS_EQUAL_TO</li></ul></details>
+</article><article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">S2 · Floor</span></header>
+  <h3>No segment, view or report filters on a property that has been deleted.</h3>
+  <p class="detail">Segment filters on a property that no longer exists: 1. Saved views and reports must be checked in HubSpot.</p>
+  <p><strong>Why it matters:</strong> The filter fails or returns the wrong records.</p>
+  <p><strong>Fix:</strong> Rebuild the filter on a property that exists, or archive the segment. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Copy of list: old_campaign_code</li></ul></details>
+</article><article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">U1 · Floor</span></header>
+  <h3>No more than 2 or 3 super admins, and each one is a named person, not a shared login.</h3>
+  <p class="detail">4 super admins (limit 3). Confirm each is a named person, not a shared login.</p>
+  <p><strong>Why it matters:</strong> Too many people can change or delete anything.</p>
+  <p><strong>Fix:</strong> Reduce super admins to the named people who need it and give others a permission set. <span class="size">Quick</span></p><details><summary>Examples (4)</summary><ul><li>user u1</li><li>user u2</li><li>user u3</li><li>user u4</li></ul></details>
+</article><article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">Q1 · Floor</span></header>
+  <h3>Companies do not share the same domain.</h3>
+  <p class="detail">Companies sharing a domain with another company: 2 of 3 sampled records (66.7%).</p>
+  <p><strong>Why it matters:</strong> Duplicate companies split contacts, deals and history.</p>
+  <p><strong>Fix:</strong> Merge duplicate companies, then find and fix the import or integration creating them. <span class="size">Half day</span></p><details><summary>Examples (2)</summary><ul><li>company co1</li><li>company co2</li></ul></details>
+</article><article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">Q2 · Floor</span></header>
+  <h3>Contacts do not share the same email.</h3>
+  <p class="detail">Contacts sharing an email with another contact: 2 of 8 sampled records (25.0%).</p>
+  <p><strong>Why it matters:</strong> Usually from imports or integrations writing around dedupe.</p>
+  <p><strong>Fix:</strong> Merge duplicate contacts, then fix the source creating them. <span class="size">Half day</span></p><details><summary>Examples (2)</summary><ul><li>contact c1</li><li>contact c5</li></ul></details>
+</article><article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">U2 · Floor</span></header>
+  <h3>Deactivated users do not still own open deals or active contacts.</h3>
+  <p class="detail">Sampled open deals and contacts owned by deactivated users: 2.</p>
+  <p><strong>Why it matters:</strong> Work owned by someone who left never gets done.</p>
+  <p><strong>Fix:</strong> Reassign records owned by deactivated users to active owners. <span class="size">Quick</span></p><details><summary>Examples (2)</summary><ul><li>deal d3</li><li>contact c4</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">P4 · Reflex</span></header>
+  <h3>A custom property with no value on any record, and created more than 90 days ago, is reviewed for removal.</h3>
+  <p class="detail">Custom properties older than 90 days with no value on any sampled record: 3.</p>
+  <p><strong>Why it matters:</strong> Unused fields clutter forms, records and import mapping.</p>
+  <p><strong>Fix:</strong> Confirm nothing uses each property (forms, workflows, reports, integrations), then archive it. <span class="size">Half day</span></p><details><summary>Examples (3)</summary><ul><li>contacts.territory_2</li><li>contacts.RenewalDate</li><li>contacts.interest_area</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">D3 · Reflex</span></header>
+  <h3>No more than 10 percent of open deals have a close date in the past.</h3>
+  <p class="detail">1 of 2 open deals (50.0%) have a close date in the past (limit 10%).</p>
+  <p><strong>Why it matters:</strong> The forecast includes deals that are really lost or stalled.</p>
+  <p><strong>Fix:</strong> Have each owner update or close their deals with past close dates, then add a weekly pipeline review. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>deal d2</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">D4 · Reflex</span></header>
+  <h3>A pipeline has no more than 8 open stages.</h3>
+  <p class="detail">Pipelines with more than 8 open stages: 1.</p>
+  <p><strong>Why it matters:</strong> Reps skip stages and stage reports stop meaning anything.</p>
+  <p><strong>Fix:</strong> Merge stages that do not mark a real buyer step, or waive the gate with the reason the extra stages exist. <span class="size">Half day</span></p><details><summary>Examples (1)</summary><ul><li>Renewals (9)</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">D6 · Reflex</span></header>
+  <h3>Open deals have had activity or a stage change in the last 60 days.</h3>
+  <p class="detail">Open deals with no activity in 60 days: 1 of 2 sampled records (50.0%).</p>
+  <p><strong>Why it matters:</strong> Stalled deals sit in the forecast.</p>
+  <p><strong>Fix:</strong> Review stalled deals with each owner and close the dead ones with a lost reason. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>deal d2</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">D7 · Reflex</span></header>
+  <h3>Each pipeline has at least one closed won and one closed lost stage, and closed lost has a required reason.</h3>
+  <p class="detail">Missing closed stages: 1. Whether a lost reason is required must be confirmed in HubSpot.</p>
+  <p><strong>Why it matters:</strong> Win rate and loss reasons cannot be reported.</p>
+  <p><strong>Fix:</strong> Add the missing closed stage, and make a lost reason required on closed lost. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Renewals: no closed lost stage</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">L4 · Reflex</span></header>
+  <h3>Records do not sit in Lead, MQL or SQL for more than 180 days with no activity.</h3>
+  <p class="detail">Leads, MQLs and SQLs with no activity in 180 days: 1 of 3 sampled records (33.3%).</p>
+  <p><strong>Why it matters:</strong> Stale stages inflate the pipeline and hide lost leads.</p>
+  <p><strong>Fix:</strong> Review stale leads: recycle, disqualify with a reason, or hand to sales, then add a workflow that flags them in future. <span class="size">Half day</span></p><details><summary>Examples (1)</summary><ul><li>contact c2</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">P3 · Reflex</span></header>
+  <h3>Custom property internal names are lowercase with underscores and follow one convention (references/naming.md).</h3>
+  <p class="detail">Custom properties whose internal name is not lowercase with underscores: 1.</p>
+  <p><strong>Why it matters:</strong> Mixed conventions make workflows, imports and integrations error-prone.</p>
+  <p><strong>Fix:</strong> Internal names cannot be renamed. For new properties, follow references/naming.md; replace the worst offenders only when they cause real errors. <span class="size">Half day</span></p><details><summary>Examples (1)</summary><ul><li>contacts.RenewalDate</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">P5 · Reflex</span></header>
+  <h3>Fields holding dates, numbers or yes/no answers use the date, number or checkbox field type, not text.</h3>
+  <p class="detail">Text properties that look like they hold dates, numbers or yes/no answers: 1.</p>
+  <p><strong>Why it matters:</strong> Text fields cannot be filtered by range, summed or reported on properly.</p>
+  <p><strong>Fix:</strong> Create a property with the right field type, copy values across, repoint everything that uses the old one, then retire it. <span class="size">Project</span></p><details><summary>Examples (1)</summary><ul><li>contacts.RenewalDate</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">P6 · Reflex</span></header>
+  <h3>In a dropdown, &quot;Other&quot; is not the most used option.</h3>
+  <p class="detail">Dropdowns where &quot;Other&quot; is the most used value: 1.</p>
+  <p><strong>Why it matters:</strong> The options do not match reality, so the field tells you nothing.</p>
+  <p><strong>Fix:</strong> Look at the &quot;Other&quot; values, add the options people really need, and recode the old answers. <span class="size">Half day</span></p><details><summary>Examples (1)</summary><ul><li>contacts.lead_source_detail</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">P7 · Reflex</span></header>
+  <h3>A dropdown has no more than 30 options, unless it is a reference list such as countries or products.</h3>
+  <p class="detail">Dropdowns with more than 30 options: 1.</p>
+  <p><strong>Why it matters:</strong> Long lists get picked at random.</p>
+  <p><strong>Fix:</strong> Split the list or move it to a related object. Keep long lists only for reference data such as countries. <span class="size">Half day</span></p><details><summary>Examples (1)</summary><ul><li>contacts.interest_area (32)</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">Q3 · Reflex</span></header>
+  <h3>Contacts with a lifecycle stage of SQL or later have an owner.</h3>
+  <p class="detail">Contacts at SQL or later with no owner: 1 of 4 sampled records (25.0%).</p>
+  <p><strong>Why it matters:</strong> Leads nobody owns do not get worked.</p>
+  <p><strong>Fix:</strong> Assign owners to SQLs and later stages, and add routing (patterns 01 and 02) so it does not happen again. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>contact c3</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">Q4 · Reflex</span></header>
+  <h3>Companies have a domain.</h3>
+  <p class="detail">Companies with no domain: 1 of 4 sampled records (25.0%).</p>
+  <p><strong>Why it matters:</strong> Contacts cannot auto-associate and duplicates multiply.</p>
+  <p><strong>Fix:</strong> Add domains to companies so contacts associate automatically and duplicates can be caught. <span class="size">Half day</span></p><details><summary>Examples (1)</summary><ul><li>company co3</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">Q5 · Reflex</span></header>
+  <h3>Contacts are associated to a company when their email domain matches one.</h3>
+  <p class="detail">Contacts not associated to the company that matches their email domain: 1 of 5 sampled records (20.0%).</p>
+  <p><strong>Why it matters:</strong> Account views and company reports are incomplete.</p>
+  <p><strong>Fix:</strong> Turn on automatic company association, then associate the existing contacts. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>contact c2</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">S3 · Reflex</span></header>
+  <h3>Active segments with zero members are reviewed.</h3>
+  <p class="detail">Active segments with zero members: 1.</p>
+  <p><strong>Why it matters:</strong> Usually a broken filter, or a leftover that confuses people.</p>
+  <p><strong>Fix:</strong> Fix the filter if the segment should have members, or archive it. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Copy of list</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">S4 · Reflex</span></header>
+  <h3>Segment names say their purpose and who is in them (references/naming.md).</h3>
+  <p class="detail">Segment names that do not say what the segment is for: 1.</p>
+  <p><strong>Why it matters:</strong> Nobody can tell which &quot;Newsletter list v2&quot; is the real one.</p>
+  <p><strong>Fix:</strong> Rename segments as &quot;Purpose | Who is in it&quot; (references/naming.md). <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Copy of list</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">U3 · Reflex</span></header>
+  <h3>Users are on teams when the portal reports or routes by team.</h3>
+  <p class="detail">Users not on a team while the portal uses teams: 1.</p>
+  <p><strong>Why it matters:</strong> Team reports and round robin miss people.</p>
+  <p><strong>Fix:</strong> Put every user on a team so team routing and reports include them. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>user u5</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">W4 · Reflex</span></header>
+  <h3>Every workflow name follows the convention and says what it does.</h3>
+  <p class="detail">Workflow names that do not say what the workflow does: 1.</p>
+  <p><strong>Why it matters:</strong> &quot;Copy of Workflow 12&quot; cannot be maintained.</p>
+  <p><strong>Fix:</strong> Rename workflows as &quot;Object | What it does | Trigger&quot; (references/naming.md). <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Copy of Workflow 12</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">W6 · Reflex</span></header>
+  <h3>Re-enrollment is only turned on with a reason recorded in the description.</h3>
+  <p class="detail">Active workflows that re-enroll records with no reason in the description: 1.</p>
+  <p><strong>Why it matters:</strong> Records loop through emails or assignments again.</p>
+  <p><strong>Fix:</strong> Turn off re-enrollment, or write the reason it is needed in the description. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Copy of Workflow 12</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">W7 · Reflex</span></header>
+  <h3>Workflows that have been off for more than 90 days are archived or explained.</h3>
+  <p class="detail">Workflows off for more than 90 days: 1.</p>
+  <p><strong>Why it matters:</strong> Off workflows get turned back on by mistake.</p>
+  <p><strong>Fix:</strong> Archive old workflows that are off, or note why they are kept. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Deal | Old nurture | Deal created</li></ul></details>
+</article>
+
+<h2>Questions for the portal owner (14)</h2>
+<p>The API cannot see these. Answer them to finish the audit.</p>
+<article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">D5 · Reflex</span></header>
+  <h3>Every stage is a step the buyer took, with a written exit criterion.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Task-based stages (&quot;Send proposal&quot;) track rep activity, not deal progress.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">L1 · Floor</span></header>
+  <h3>Every lifecycle stage in use has a written definition and entry rule (references/lifecycle.md).</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Without definitions, funnel reports measure opinions.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">L3 · Floor</span></header>
+  <h3>Lifecycle stage is set by automation or a documented rule, not by hand at random.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Hand-set stages make conversion rates meaningless.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">L6 · Reflex</span></header>
+  <h3>Lead status values describe sales work (New, Attempting, Connected, Unqualified) and are used alongside lifecycle stage, not instead of it.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Mixing the two hides where people are in the process.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">R1 · Floor</span></header>
+  <h3>The leadership dashboard answers the questions leadership asks every week, and each report says which question it answers.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Dashboards nobody reads do not change decisions.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">R2 · Reflex</span></header>
+  <h3>Reports that answer the same question with different numbers are reconciled or removed.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> People argue about whose number is right.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">R3 · Finish</span></header>
+  <h3>Dashboards no one has opened in 90 days are archived.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Clutter.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">S5 · Finish</span></header>
+  <h3>Segments not used by any workflow, email, ad audience or report in 180 days are archived.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Clutter, and they slow down the segments tool.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">U4 · Finish</span></header>
+  <h3>Permission sets or roles are used instead of setting each user by hand.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Access drifts as people join.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">W1 · Floor</span></header>
+  <h3>No workflow has unresolved errors or failed actions in the last 30 days.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Automation is silently not happening.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">W2 · Floor</span></header>
+  <h3>No two active workflows set the same property on the same records in conflicting ways.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Values flip back and forth and nobody knows why.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">W3 · Floor</span></header>
+  <h3>No workflow overwrites a value a person entered unless the rule is written down and agreed.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Users stop trusting the CRM.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">W5 · Reflex</span></header>
+  <h3>Every active workflow has a description of its trigger and purpose.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> The next admin is afraid to touch it.</p>
+  <p><strong>Fix:</strong> Add a description to each active workflow: trigger, goal and owner. <span class="size">Half day</span></p>
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">W8 · Finish</span></header>
+  <h3>Workflows are in folders by business area.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Easier to find and audit.</p>
+  
+</article>
+
+<h2>Polish (4)</h2>
+<article class="finding s-NOTE">
+  <header><span class="tag">Polish</span><span class="gate">D8 · Finish</span></header>
+  <h3>Unused pipelines (no deals created in 180 days) are archived or explained.</h3>
+  <p class="detail">Pipelines with no deals created in 180 days: 1.</p>
+  <p><strong>Why it matters:</strong> Reps pick the wrong pipeline.</p>
+  <p><strong>Fix:</strong> Archive pipelines nobody uses, or note why they are kept. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Renewals</li></ul></details>
+</article><article class="finding s-NOTE">
+  <header><span class="tag">Polish</span><span class="gate">P8 · Finish</span></header>
+  <h3>Custom properties sit in a group named for their business area, not in the default &quot;information&quot; group.</h3>
+  <p class="detail">Custom properties in the default information group: 1.</p>
+  <p><strong>Why it matters:</strong> Records are easier to read and admins can find fields.</p>
+  <p><strong>Fix:</strong> Move custom properties into groups named for their business area. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>contacts.RenewalDate</li></ul></details>
+</article><article class="finding s-NOTE">
+  <header><span class="tag">Polish</span><span class="gate">P9 · Finish</span></header>
+  <h3>Dropdown option internal values are stable codes, not sentences.</h3>
+  <p class="detail">Dropdowns using sentences instead of short codes as option values: 1.</p>
+  <p><strong>Why it matters:</strong> Renaming a label later will not break workflows and imports.</p>
+  <p><strong>Fix:</strong> Use short stable codes as option values on new options. Existing values only change with a planned update of everything that uses them. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>contacts.interest_area</li></ul></details>
+</article><article class="finding s-NOTE">
+  <header><span class="tag">Polish</span><span class="gate">Q6 · Finish</span></header>
+  <h3>Names are not all caps or all lowercase, and phone numbers use one format.</h3>
+  <p class="detail">Contacts whose name is all capitals or all lowercase: 1 of 8 sampled records (12.5%).</p>
+  <p><strong>Why it matters:</strong> Personalization looks broken and calling tools fail.</p>
+  <p><strong>Fix:</strong> Clean name formatting with a workflow or a one-time import. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>contact c2</li></ul></details>
+</article>
+
+<h2>Everything else (1)</h2>
+<table><thead><tr><th>Gate</th><th>Result</th><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>L5</td><td>Passed</td><td>More than 20 percent of contacts have a lifecycle stage.</td><td>75.0% of sampled contacts have a lifecycle stage (needs more than 20%).</td></tr></tbody></table>
+
+<section class="cta">
+  <h2 style="margin-top:0">Want help fixing this?</h2>
+  <p>Built by Riley Popovich at Inbound Optimization. If this audit turned up more than you want to fix yourself, <a href="https://calendly.com/rileypopovich">book time with me</a>.</p>
+</section>
+
+<footer>
+  <p>This checker only read the portal. It changed nothing and did not save the access token.</p>
+  <p>Sample checks looked at up to 1000 records per object.</p>
+  <p>Thresholds changed from the defaults: floorSampleMinRecords 1 (default 10).</p>
+</footer>
+</main>
+</body>
+</html>
