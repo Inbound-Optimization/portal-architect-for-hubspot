@@ -1,0 +1,8 @@
+# Internal notes, never published
+_INTERNAL*
+
+# Checker output and secrets
+reports/
+*.env
+.env*
+node_modules/
