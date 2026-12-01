@@ -156,7 +156,7 @@ ${notes.map(findingCard).join('') || '<p>None.</p>'}
 
 <section class="cta">
   <h2 style="margin-top:0">Want help fixing this?</h2>
-  <p>Built by Riley Popovich at Inbound Optimization. If this audit turned up more than you want to fix yourself, <a href="${BOOKING_URL}">book time with me</a>.</p>
+  <p>Built by Inbound Optimization. If this audit turned up more than you want to fix yourself, <a href="${BOOKING_URL}">book time with us</a>.</p>
 </section>
 
 <footer>
