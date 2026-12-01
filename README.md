@@ -6,7 +6,7 @@ A free Claude skill that designs, audits and plans migrations for HubSpot portal
 - **audit**: get a graded report of what is broken in your portal and what to fix first.
 - **migrate**: plan a clean move into HubSpot from another CRM or from spreadsheets.
 
-It runs on 54 rules across properties, lifecycle, pipelines, segments, workflows, data quality, reports, users and migrations: the mistakes that quietly break HubSpot portals. The portal checker tests 35 of them automatically and turns the rest into questions for the portal owner. Add a library of 8 industry blueprints and 8 build patterns, and you never start from a blank portal.
+It runs on 62 rules across properties, lifecycle, pipelines, segments, workflows, data quality, forms and email, reports, users and migrations: the mistakes that quietly break HubSpot portals. The portal checker tests 42 of them automatically, including email authentication (SPF, DKIM, DMARC), form spam protection and the tracking code on your website, and turns the rest into questions for the portal owner. Add a library of 8 industry blueprints and 8 build patterns, and you never start from a blank portal.
 
 Not affiliated with or endorsed by HubSpot. HubSpot is a trademark of HubSpot, Inc.
 
@@ -60,7 +60,7 @@ Everything runs on your own computer. The key is used for that one run and never
 | Folder | What it holds |
 |---|---|
 | `SKILL.md` | The rules and the three commands |
-| `references/` | All 54 rules, filter rules, naming conventions, lifecycle definitions, audit scoring |
+| `references/` | All 62 rules, filter rules, naming conventions, lifecycle definitions, audit scoring |
 | `references/blueprints/` | 8 industry starting points |
 | `references/patterns/` | 8 reusable builds like lead routing and renewals |
 | `scripts/` | The read-only portal checker and its tests |

@@ -13,7 +13,7 @@ Above the floor, use judgment. Every business is a little different, and the blu
 
 ## The Floor
 
-These rules bind every output. None of them can be waived. They are the short version of the 54 gates in [`references/gates.md`](references/gates.md), which sorts every check into Floor (must fix), Reflex (fix, or waive with a written reason) and Finish (polish, report only).
+These rules bind every output. None of them can be waived. They are the short version of the 62 gates in [`references/gates.md`](references/gates.md), which sorts every check into Floor (must fix), Reflex (fix, or waive with a written reason) and Finish (polish, report only).
 
 1. **Check the field type before writing any filter.** Dropdowns, radio selects, checkboxes, owners, teams, lifecycle stage, lead status, pipelines, deal stages and segment membership use "is any of" / "is none of". Never "is equal to". Full table: [`references/filters.md`](references/filters.md).
 2. **Search before you create.** Never create a property, pipeline, segment or workflow without first checking that one with the same purpose does not already exist.
@@ -52,7 +52,7 @@ Grade an existing portal.
    - **HubSpot connected to Claude (no setup).** If HubSpot tools are available in this conversation, read the portal through them: properties, pipelines and stages, segments, owners and users, and a sample of up to 1,000 contacts, companies and deals. Use read and search tools only. Never create, update, merge or delete anything during an audit, even if the tools allow it. Gates the connector cannot see become questions for the owner.
    - **The checker script (full report).** If the user can run Node, have them run `node scripts/portal-check.mjs` with a HubSpot Service Key that has the read scopes in `scripts/README.md`. Then read the JSON report it writes and build on it. This covers the most gates.
    - **Exports and screenshots.** Otherwise work from what the user provides.
-2. Walk every gate in [`references/gates.md`](references/gates.md). The checker covers the Auto and Sample gates; ask the owner about the Judged ones. Score each area: properties, lifecycle, pipelines, segments and filters, workflows, data quality, reports, users and access.
+2. Walk every gate in [`references/gates.md`](references/gates.md). The checker covers the Auto and Sample gates; ask the owner about the Judged ones. Score each area: properties, lifecycle, pipelines, segments and filters, workflows, data quality, forms and email, reports, users and access.
 3. For every finding give: what is wrong, why it matters in plain words, the fix, and the effort (quick fix, half day, project).
 4. Rank the fixes: what breaks reporting or automation first, cosmetic last.
 5. Score with [`references/audit-scoring.md`](references/audit-scoring.md), the same math the checker uses, and say which gates were checked, sampled or left as questions.
@@ -79,7 +79,7 @@ Plan a move into HubSpot from another CRM or from spreadsheets.
 
 | File | What it holds |
 |---|---|
-| `references/gates.md` | All 54 checks by area, tier and check type. The audit walks this list and the checker tests the Auto and Sample ones |
+| `references/gates.md` | All 62 checks by area, tier and check type. The audit walks this list and the checker tests the Auto and Sample ones |
 | `references/filters.md` | Operator table by field type, API formats for segments, views and reports |
 | `references/naming.md` | Property, workflow, segment and report naming conventions |
 | `references/lifecycle.md` | Lifecycle stage and lead status definitions and handoff rules |
