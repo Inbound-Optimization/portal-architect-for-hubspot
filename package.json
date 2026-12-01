@@ -1,0 +1,14 @@
+{
+  "name": "portal-architect-for-hubspot",
+  "version": "0.1.0",
+  "description": "A Claude skill and read-only checker that designs, audits and plans migrations for HubSpot portals.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "check": "node scripts/portal-check.mjs",
+    "demo": "node scripts/portal-check.mjs --fixture scripts/fixtures/sample-portal.json --out examples",
+    "test": "node --test scripts/"
+  }
+}
