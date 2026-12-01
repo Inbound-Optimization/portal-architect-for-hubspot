@@ -52,11 +52,11 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
 <p class="sub">Portal 0000000. Run 2026-12-01. Made with Portal Architect for HubSpot.</p>
 
 <section class="summary" aria-label="Summary">
-  <div><div class="grade">F</div><div class="score">Score 32 of 100</div></div>
+  <div><div class="grade">F</div><div class="score">Score 31 of 100</div></div>
   <div>
     <ul class="counts">
-      <li><b>11</b> must fix</li><li><b>19</b> should fix</li><li><b>0</b> waived</li>
-      <li><b>4</b> polish</li><li><b>14</b> need your answer</li><li><b>1</b> passed</li>
+      <li><b>12</b> must fix</li><li><b>23</b> should fix</li><li><b>0</b> waived</li>
+      <li><b>5</b> polish</li><li><b>15</b> need your answer</li><li><b>2</b> passed</li>
     </ul>
     
     <p><strong>Fix these first:</strong></p><ol><li>D1: Deal stage probabilities go up from stage to stage, closed won is 100 and closed lost is 0.</li><li>D2: Open deals have an amount and a close date.</li><li>L2: No contact or company is a Customer without at least one closed won deal, unless the portal does not use deals for that business.</li></ol>
@@ -64,9 +64,9 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
 </section>
 
 <h2>Scores by area</h2>
-<table><thead><tr><th>Area</th><th class="num">Score</th><th class="num">Must fix</th><th class="num">Should fix</th><th></th></tr></thead><tbody><tr><td>Properties</td><td class="num">0</td><td class="num">2</td><td class="num">5</td><td><div class="bar"><span style="width:0%"></span></div></td></tr><tr><td>Lifecycle</td><td class="num">65</td><td class="num">1</td><td class="num">1</td><td><div class="bar"><span style="width:65%"></span></div></td></tr><tr><td>Deals and pipelines</td><td class="num">10</td><td class="num">2</td><td class="num">4</td><td><div class="bar"><span style="width:10%"></span></div></td></tr><tr><td>Segments and filters</td><td class="num">30</td><td class="num">2</td><td class="num">2</td><td><div class="bar"><span style="width:30%"></span></div></td></tr><tr><td>Workflows</td><td class="num">70</td><td class="num">0</td><td class="num">3</td><td><div class="bar"><span style="width:70%"></span></div></td></tr><tr><td>Data quality</td><td class="num">20</td><td class="num">2</td><td class="num">3</td><td><div class="bar"><span style="width:20%"></span></div></td></tr><tr><td>Reports and dashboards</td><td class="num">Not scored</td><td class="num">0</td><td class="num">0</td><td>Needs your answers below</td></tr><tr><td>Users and access</td><td class="num">40</td><td class="num">2</td><td class="num">1</td><td><div class="bar"><span style="width:40%"></span></div></td></tr></tbody></table>
+<table><thead><tr><th>Area</th><th class="num">Score</th><th class="num">Must fix</th><th class="num">Should fix</th><th></th></tr></thead><tbody><tr><td>Properties</td><td class="num">0</td><td class="num">2</td><td class="num">5</td><td><div class="bar"><span style="width:0%"></span></div></td></tr><tr><td>Lifecycle</td><td class="num">65</td><td class="num">1</td><td class="num">1</td><td><div class="bar"><span style="width:65%"></span></div></td></tr><tr><td>Deals and pipelines</td><td class="num">10</td><td class="num">2</td><td class="num">4</td><td><div class="bar"><span style="width:10%"></span></div></td></tr><tr><td>Segments and filters</td><td class="num">30</td><td class="num">2</td><td class="num">2</td><td><div class="bar"><span style="width:30%"></span></div></td></tr><tr><td>Workflows</td><td class="num">70</td><td class="num">0</td><td class="num">3</td><td><div class="bar"><span style="width:70%"></span></div></td></tr><tr><td>Data quality</td><td class="num">20</td><td class="num">2</td><td class="num">3</td><td><div class="bar"><span style="width:20%"></span></div></td></tr><tr><td>Forms and email</td><td class="num">35</td><td class="num">1</td><td class="num">4</td><td><div class="bar"><span style="width:35%"></span></div></td></tr><tr><td>Reports and dashboards</td><td class="num">Not scored</td><td class="num">0</td><td class="num">0</td><td>Needs your answers below</td></tr><tr><td>Users and access</td><td class="num">40</td><td class="num">2</td><td class="num">1</td><td><div class="bar"><span style="width:40%"></span></div></td></tr></tbody></table>
 
-<h2>What to fix, in order (30)</h2>
+<h2>What to fix, in order (35)</h2>
 <article class="finding s-FAIL">
   <header><span class="tag">Must fix</span><span class="gate">D1 · Floor</span></header>
   <h3>Deal stage probabilities go up from stage to stage, closed won is 100 and closed lost is 0.</h3>
@@ -133,6 +133,12 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
   <p class="detail">Sampled open deals and contacts owned by deactivated users: 2.</p>
   <p><strong>Why it matters:</strong> Work owned by someone who left never gets done.</p>
   <p><strong>Fix:</strong> Reassign records owned by deactivated users to active owners. <span class="size">Quick</span></p><details><summary>Examples (2)</summary><ul><li>deal d3</li><li>contact c4</li></ul></details>
+</article><article class="finding s-FAIL">
+  <header><span class="tag">Must fix</span><span class="gate">E1 · Floor</span></header>
+  <h3>The email sending domain has a DMARC record.</h3>
+  <p class="detail">No DMARC record at _dmarc.acme.example.</p>
+  <p><strong>Why it matters:</strong> Gmail and Yahoo require DMARC from bulk senders. Without it, marketing email lands in spam or bounces.</p>
+  <p><strong>Fix:</strong> Add a DMARC record at _dmarc.yourdomain with your domain host. Start with p=none to monitor, then tighten once reports look clean. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>acme.example</li></ul></details>
 </article><article class="finding s-FIX">
   <header><span class="tag">Should fix</span><span class="gate">P4 · Reflex</span></header>
   <h3>A custom property with no value on any record, and created more than 90 days ago, is reviewed for removal.</h3>
@@ -163,6 +169,30 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
   <p class="detail">Missing closed stages: 1. Whether a lost reason is required must be confirmed in HubSpot.</p>
   <p><strong>Why it matters:</strong> Win rate and loss reasons cannot be reported.</p>
   <p><strong>Fix:</strong> Add the missing closed stage, and make a lost reason required on closed lost. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Renewals: no closed lost stage</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">E3 · Reflex</span></header>
+  <h3>HubSpot&#39;s DKIM records are set up on the sending domain.</h3>
+  <p class="detail">No HubSpot DKIM records found on acme.example. If email is sent from a different domain, confirm in HubSpot under Settings, Domains &amp; URLs, Email sending domains.</p>
+  <p><strong>Why it matters:</strong> Without them, HubSpot signs email with a shared domain and deliverability suffers.</p>
+  <p><strong>Fix:</strong> In HubSpot, go to Settings, Domains &amp; URLs, Email sending domains, connect the domain, and add the DNS records HubSpot gives you. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>acme.example</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">E4 · Reflex</span></header>
+  <h3>Every live form has CAPTCHA turned on, or a hidden honeypot field.</h3>
+  <p class="detail">Live forms with no CAPTCHA and no honeypot field: 1 of 2. HubSpot&#39;s built-in honeypot setting is not visible through the API; confirm it in the form editor.</p>
+  <p><strong>Why it matters:</strong> Bot submissions fill the CRM with junk contacts and trigger workflows.</p>
+  <p><strong>Fix:</strong> Turn on CAPTCHA in each live form&#39;s options, or use HubSpot&#39;s honeypot setting. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Copy of Form 3</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">E5 · Reflex</span></header>
+  <h3>Forms that collect contact details show a consent or privacy notice.</h3>
+  <p class="detail">Live forms with no consent or privacy notice: 1 of 2.</p>
+  <p><strong>Why it matters:</strong> Privacy laws in many places require it, and it records why you may email someone. Which rules apply depends on where your contacts are.</p>
+  <p><strong>Fix:</strong> Add a consent or privacy notice to forms that collect contact details, matching the privacy rules that apply to your contacts. <span class="size">Half day</span></p><details><summary>Examples (1)</summary><ul><li>Copy of Form 3</li></ul></details>
+</article><article class="finding s-FIX">
+  <header><span class="tag">Should fix</span><span class="gate">E6 · Reflex</span></header>
+  <h3>The HubSpot tracking code is on the main website.</h3>
+  <p class="detail">No HubSpot tracking code found on https://acme.example/.</p>
+  <p><strong>Why it matters:</strong> Without it, page views, original source and lead scoring are blank.</p>
+  <p><strong>Fix:</strong> Add the HubSpot tracking code to every page of the website, or confirm your tag manager loads it. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>https://acme.example/</li></ul></details>
 </article><article class="finding s-FIX">
   <header><span class="tag">Should fix</span><span class="gate">L4 · Reflex</span></header>
   <h3>Records do not sit in Lead, MQL or SQL for more than 180 days with no activity.</h3>
@@ -249,13 +279,19 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
   <p><strong>Fix:</strong> Archive old workflows that are off, or note why they are kept. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Deal | Old nurture | Deal created</li></ul></details>
 </article>
 
-<h2>Questions for the portal owner (14)</h2>
+<h2>Questions for the portal owner (15)</h2>
 <p>The API cannot see these. Answer them to finish the audit.</p>
 <article class="finding s-ASK">
   <header><span class="tag">Needs your answer</span><span class="gate">D5 · Reflex</span></header>
   <h3>Every stage is a step the buyer took, with a written exit criterion.</h3>
   <p class="detail">Needs an answer from the portal owner.</p>
   <p><strong>Why it matters:</strong> Task-based stages (&quot;Send proposal&quot;) track rep activity, not deal progress.</p>
+  
+</article><article class="finding s-ASK">
+  <header><span class="tag">Needs your answer</span><span class="gate">E8 · Reflex</span></header>
+  <h3>Every form sends a notification or creates a task, so submissions reach a person.</h3>
+  <p class="detail">Needs an answer from the portal owner.</p>
+  <p><strong>Why it matters:</strong> Leads wait for days in a form nobody watches.</p>
   
 </article><article class="finding s-ASK">
   <header><span class="tag">Needs your answer</span><span class="gate">L1 · Floor</span></header>
@@ -337,13 +373,19 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
   
 </article>
 
-<h2>Polish (4)</h2>
+<h2>Polish (5)</h2>
 <article class="finding s-NOTE">
   <header><span class="tag">Polish</span><span class="gate">D8 · Finish</span></header>
   <h3>Unused pipelines (no deals created in 180 days) are archived or explained.</h3>
   <p class="detail">Pipelines with no deals created in 180 days: 1.</p>
   <p><strong>Why it matters:</strong> Reps pick the wrong pipeline.</p>
   <p><strong>Fix:</strong> Archive pipelines nobody uses, or note why they are kept. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Renewals</li></ul></details>
+</article><article class="finding s-NOTE">
+  <header><span class="tag">Polish</span><span class="gate">E7 · Finish</span></header>
+  <h3>Form names say what the form is and where it lives.</h3>
+  <p class="detail">Form names that do not say what the form is for: 1.</p>
+  <p><strong>Why it matters:</strong> &quot;Copy of Form 3&quot; cannot be found or reported on.</p>
+  <p><strong>Fix:</strong> Rename forms as &quot;Team | Form | Purpose | Version&quot; (references/naming.md). <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>Copy of Form 3</li></ul></details>
 </article><article class="finding s-NOTE">
   <header><span class="tag">Polish</span><span class="gate">P8 · Finish</span></header>
   <h3>Custom properties sit in a group named for their business area, not in the default &quot;information&quot; group.</h3>
@@ -364,8 +406,8 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
   <p><strong>Fix:</strong> Clean name formatting with a workflow or a one-time import. <span class="size">Quick</span></p><details><summary>Examples (1)</summary><ul><li>contact c2</li></ul></details>
 </article>
 
-<h2>Everything else (1)</h2>
-<table><thead><tr><th>Gate</th><th>Result</th><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>L5</td><td>Passed</td><td>More than 20 percent of contacts have a lifecycle stage.</td><td>75.0% of sampled contacts have a lifecycle stage (needs more than 20%).</td></tr></tbody></table>
+<h2>Everything else (2)</h2>
+<table><thead><tr><th>Gate</th><th>Result</th><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>E2</td><td>Passed</td><td>The email sending domain has an SPF record.</td><td>acme.example has an SPF record.</td></tr><tr><td>L5</td><td>Passed</td><td>More than 20 percent of contacts have a lifecycle stage.</td><td>75.0% of sampled contacts have a lifecycle stage (needs more than 20%).</td></tr></tbody></table>
 
 <section class="cta">
   <h2 style="margin-top:0">Want help fixing this?</h2>

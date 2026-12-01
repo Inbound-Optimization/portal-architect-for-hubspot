@@ -2,18 +2,18 @@
   "generatedAt": "2026-12-01T00:00:00.000Z",
   "portalId": "0000000",
   "score": {
-    "score": 32,
+    "score": 31,
     "grade": "F",
     "incomplete": false,
     "capped": false,
     "provisional": false,
     "counts": {
-      "FAIL": 11,
-      "FIX": 19,
+      "FAIL": 12,
+      "FIX": 23,
       "WAIVED": 0,
-      "NOTE": 4,
-      "ASK": 14,
-      "PASS": 1,
+      "NOTE": 5,
+      "ASK": 15,
+      "PASS": 2,
       "NA": 0,
       "UNCHECKED": 0
     },
@@ -39,7 +39,7 @@
       {
         "key": "deals",
         "label": "Deals and pipelines",
-        "weight": 20,
+        "weight": 15,
         "scored": true,
         "score": 10,
         "fails": 2,
@@ -57,7 +57,7 @@
       {
         "key": "workflows",
         "label": "Workflows",
-        "weight": 15,
+        "weight": 10,
         "scored": true,
         "score": 70,
         "fails": 0,
@@ -71,6 +71,15 @@
         "score": 20,
         "fails": 2,
         "fixes": 3
+      },
+      {
+        "key": "email",
+        "label": "Forms and email",
+        "weight": 10,
+        "scored": true,
+        "score": 35,
+        "fails": 1,
+        "fixes": 4
       },
       {
         "key": "reports",
@@ -755,6 +764,134 @@
       "fix": "Clean name formatting with a workflow or a one-time import.",
       "size": "Quick",
       "waiver": null
+    },
+    {
+      "id": "E1",
+      "area": "email",
+      "tier": "Floor",
+      "check": "Auto",
+      "text": "The email sending domain has a DMARC record.",
+      "status": "FAIL",
+      "affected": 1,
+      "checked": 1,
+      "detail": "No DMARC record at _dmarc.acme.example.",
+      "examples": [
+        "acme.example"
+      ],
+      "fix": "Add a DMARC record at _dmarc.yourdomain with your domain host. Start with p=none to monitor, then tighten once reports look clean.",
+      "size": "Quick",
+      "waiver": null
+    },
+    {
+      "id": "E2",
+      "area": "email",
+      "tier": "Floor",
+      "check": "Auto",
+      "text": "The email sending domain has an SPF record.",
+      "status": "PASS",
+      "affected": 0,
+      "checked": 1,
+      "detail": "acme.example has an SPF record.",
+      "examples": [],
+      "fix": "Add an SPF record with your domain host, listing every service that sends email for the domain.",
+      "size": "Quick",
+      "waiver": null
+    },
+    {
+      "id": "E3",
+      "area": "email",
+      "tier": "Reflex",
+      "check": "Auto",
+      "text": "HubSpot's DKIM records are set up on the sending domain.",
+      "status": "FIX",
+      "affected": 1,
+      "checked": 1,
+      "detail": "No HubSpot DKIM records found on acme.example. If email is sent from a different domain, confirm in HubSpot under Settings, Domains & URLs, Email sending domains.",
+      "examples": [
+        "acme.example"
+      ],
+      "fix": "In HubSpot, go to Settings, Domains & URLs, Email sending domains, connect the domain, and add the DNS records HubSpot gives you.",
+      "size": "Quick",
+      "waiver": null
+    },
+    {
+      "id": "E4",
+      "area": "email",
+      "tier": "Reflex",
+      "check": "Auto",
+      "text": "Every live form has CAPTCHA turned on, or a hidden honeypot field.",
+      "status": "FIX",
+      "affected": 1,
+      "checked": 2,
+      "detail": "Live forms with no CAPTCHA and no honeypot field: 1 of 2. HubSpot's built-in honeypot setting is not visible through the API; confirm it in the form editor.",
+      "examples": [
+        "Copy of Form 3"
+      ],
+      "fix": "Turn on CAPTCHA in each live form's options, or use HubSpot's honeypot setting.",
+      "size": "Quick",
+      "waiver": null
+    },
+    {
+      "id": "E5",
+      "area": "email",
+      "tier": "Reflex",
+      "check": "Auto",
+      "text": "Forms that collect contact details show a consent or privacy notice.",
+      "status": "FIX",
+      "affected": 1,
+      "checked": 2,
+      "detail": "Live forms with no consent or privacy notice: 1 of 2.",
+      "examples": [
+        "Copy of Form 3"
+      ],
+      "fix": "Add a consent or privacy notice to forms that collect contact details, matching the privacy rules that apply to your contacts.",
+      "size": "Half day",
+      "waiver": null
+    },
+    {
+      "id": "E6",
+      "area": "email",
+      "tier": "Reflex",
+      "check": "Auto",
+      "text": "The HubSpot tracking code is on the main website.",
+      "status": "FIX",
+      "affected": 1,
+      "checked": 1,
+      "detail": "No HubSpot tracking code found on https://acme.example/.",
+      "examples": [
+        "https://acme.example/"
+      ],
+      "fix": "Add the HubSpot tracking code to every page of the website, or confirm your tag manager loads it.",
+      "size": "Quick",
+      "waiver": null
+    },
+    {
+      "id": "E7",
+      "area": "email",
+      "tier": "Finish",
+      "check": "Auto",
+      "text": "Form names say what the form is and where it lives.",
+      "status": "NOTE",
+      "affected": 1,
+      "checked": 2,
+      "detail": "Form names that do not say what the form is for: 1.",
+      "examples": [
+        "Copy of Form 3"
+      ],
+      "fix": "Rename forms as \"Team | Form | Purpose | Version\" (references/naming.md).",
+      "size": "Quick",
+      "waiver": null
+    },
+    {
+      "id": "E8",
+      "area": "email",
+      "tier": "Reflex",
+      "check": "Judged",
+      "text": "Every form sends a notification or creates a task, so submissions reach a person.",
+      "status": "ASK",
+      "detail": "Needs an answer from the portal owner.",
+      "fix": null,
+      "size": null
     },
     {
       "id": "R1",
