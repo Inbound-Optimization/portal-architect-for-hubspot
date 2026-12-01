@@ -75,7 +75,7 @@ Everything runs on your own computer. The key is used for that one run and never
 
 ## Want help fixing what it finds?
 
-Built by Riley Popovich at Inbound Optimization. If the audit turns up more than you want to fix yourself, book time with me: [calendly.com/rileypopovich](https://calendly.com/rileypopovich)
+Built by Inbound Optimization. If the audit turns up more than you want to fix yourself, book time with us: [calendly.com/rileypopovich](https://calendly.com/rileypopovich)
 
 ## License
 
